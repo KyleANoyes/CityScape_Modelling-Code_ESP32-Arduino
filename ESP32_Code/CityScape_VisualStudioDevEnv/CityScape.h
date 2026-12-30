@@ -3,7 +3,7 @@
 //  - - - - - - - - -
 //  led_panel tracks 
 struct led_panel {
-    char name;
+    char *name;
     int power;
     int redPin;
     int redValue;

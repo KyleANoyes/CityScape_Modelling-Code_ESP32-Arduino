@@ -143,9 +143,9 @@ void write_led_rgb(struct led_panel panels[]) {
         scale_panels_led_power(panels);
 
         //  Remove debug when copying into Arduino's IDE
-        debug_analogWrite((int)panels[i].redPin, (int)(panels[i].redValue));
-        debug_analogWrite((int)panels[i].greenPin, (int)(panels[i].greenValue));
-        debug_analogWrite((int)panels[i].bluePin, (int)(panels[i].blueValue));
+        debug_analogWrite(panels[i].redPin, panels[i].redValue);
+        debug_analogWrite(panels[i].greenPin, panels[i].greenValue);
+        debug_analogWrite(panels[i].bluePin, panels[i].blueValue);
     }
 }
 
@@ -190,11 +190,11 @@ void set_led_color_sinwave(struct led_panel& panel) {
 
 //  Get potentiometer value from analogInput
 double get_brightness_normalized() {
-    int inputVal = 0;
+    int inputVal = 2795;
     double outputVal = 0.0;
 
     //  Debugging for VS
-    //outputVal = inputVal / 4096;
+    outputVal = inputVal / 4096.0;
     // Production for Arudino
     // inputVal = analogRead(BRIGHTNESS_PIN);
     //outputVal = map(inputVal, 0, 4096, 0, 100) / 100.0;
@@ -302,13 +302,13 @@ void group_sinewave_color(struct led_panel panels[]) {
 void debug_print_panel(struct led_panel panels[]) {
     for (int i = 0; i < NUM_PANELS; ++i) {
         cout << "Panel name:    " << panels[i].name << endl;
-        cout << "Power Level:   " << (int)panels[i].power << endl;
-        cout << "GPIO Red:      " << (int)panels[i].redPin << endl;
-        cout << "GPIO Red Val:  " << (int)panels[i].redValue << endl;
-        cout << "GPIO Grn:      " << (int)panels[i].greenPin << endl;
-        cout << "GPIO Grn Val:  " << (int)panels[i].greenValue << endl;
-        cout << "GPIO Blu:      " << (int)panels[i].bluePin << endl;
-        cout << "GPIO Blu Val:  " << (int)panels[i].blueValue << endl;
+        cout << "Power Level:   " << panels[i].power << endl;
+        cout << "GPIO Red:      " << panels[i].redPin << endl;
+        cout << "GPIO Red Val:  " << panels[i].redValue << endl;
+        cout << "GPIO Grn:      " << panels[i].greenPin << endl;
+        cout << "GPIO Grn Val:  " << panels[i].greenValue << endl;
+        cout << "GPIO Blu:      " << panels[i].bluePin << endl;
+        cout << "GPIO Blu Val:  " << panels[i].blueValue << endl;
         cout << "- - - - - - - - - - - - -" << endl;
         cout << endl;
     }
