@@ -154,13 +154,13 @@ void write_led_rgb(struct led_panel panels[]) {
 void set_led_color_single(struct led_panel &panel, char color, int colorValue) {
     switch (tolower(color)) {
     case 'r':
-        panel.redValue = (int*)colorValue;
+        panel.redValue = colorValue;
         return;
     case 'g':
-        panel.greenValue = (int*)colorValue;
+        panel.greenValue = colorValue;
         return;
     case 'b':
-        panel.blueValue = (int*)colorValue;
+        panel.blueValue = colorValue;
         return;
     }
     cout << "ERROR: Unexpected character provided. Char: " << color << endl;
@@ -208,12 +208,12 @@ void scale_panels_led_power(struct led_panel panels[]) {
         int calculatedValue = 0;
         double scaleMultiple = get_brightness_normalized();
 
-        calculatedValue = (int)panels[i].redValue * scaleMultiple;
-        panels[i].redValue = (int*)calculatedValue;
-        calculatedValue = (int)panels[i].blueValue * scaleMultiple;
-        panels[i].blueValue = (int*)calculatedValue;
-        calculatedValue = (int)panels[i].greenValue * scaleMultiple;
-        panels[i].greenValue = (int*)calculatedValue;
+        calculatedValue = panels[i].redValue * scaleMultiple;
+        panels[i].redValue = calculatedValue;
+        calculatedValue = panels[i].blueValue * scaleMultiple;
+        panels[i].blueValue = calculatedValue;
+        calculatedValue = panels[i].greenValue * scaleMultiple;
+        panels[i].greenValue = calculatedValue;
     }
 }
 
@@ -249,7 +249,7 @@ char* add_city(const char *newName) {
 
 //  Change a panels LED power output
 void set_led_power(struct led_panel &panel, int *newPower) {
-    panel.power = (int*)(int)newPower;
+    panel.power = *newPower;
 }
 
 
@@ -259,12 +259,12 @@ void led_init(struct led_panel panels[], char *names[], int gpioLedPins[][3], in
     for (int i = 0; i < NUM_PANELS; ++i) {
         //  Simple data copy
         panels[i].name = names[i];
-        panels[i].power = (int *)100;
+        panels[i].power = 100;
 
         //  Pass in the assigned GPIO pins
-        panels[i].redPin = (int*)gpioLedPins[i][0];
-        panels[i].greenPin = (int*)gpioLedPins[i][1];
-        panels[i].bluePin = (int*)gpioLedPins[i][2];
+        panels[i].redPin = gpioLedPins[i][0];
+        panels[i].greenPin = gpioLedPins[i][1];
+        panels[i].bluePin = gpioLedPins[i][2];
 
         //  Assign colors by group
         set_led_color_group(panels[i], ledColors[i][0], ledColors[i][1], ledColors[i][2]);

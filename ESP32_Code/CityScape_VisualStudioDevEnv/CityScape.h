@@ -3,14 +3,14 @@
 //  - - - - - - - - -
 //  led_panel tracks 
 struct led_panel {
-    char* name;
-    int* power;
-    int* redPin;
-    int* redValue;
-    int* bluePin;
-    int* blueValue;
-    int* greenPin;
-    int* greenValue;
+    char name;
+    int power;
+    int redPin;
+    int redValue;
+    int bluePin;
+    int blueValue;
+    int greenPin;
+    int greenValue;
 };
 
 //  - - Setters - - 
