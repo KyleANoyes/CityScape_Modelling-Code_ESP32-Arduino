@@ -16,9 +16,8 @@ struct led_panel {
 //  - - Setters - - 
 //  
 //  - - - - - - - - -
-void set_led_color_single(struct led_panel *panel, char color, int colorValue);
+void set_led_color_single(struct led_panel &panel, char color, int colorValue);
 void set_led_color_group(struct led_panel &panel, int r, int g, int b);
-void set_led_power(struct led_panel &panel, int *newPower);
 void set_led_color_sinwave(struct led_panel& panel);
 
 

@@ -247,12 +247,6 @@ char* add_city(const char *newName) {
 }
 
 
-//  Change a panels LED power output
-void set_led_power(struct led_panel &panel, int *newPower) {
-    panel.power = *newPower;
-}
-
-
 //  Initialize LED values
 void led_init(struct led_panel panels[], char *names[], int gpioLedPins[][3], int ledColors[][3]) {
     int arrLevel = 0;
